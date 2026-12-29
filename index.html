@@ -112,9 +112,32 @@
     /* ==========================================================================
        BACKGROUND LAYERS: NEURAL CANVAS + AURORA ORBS
        ========================================================================== */
-    /* ==========================================================================
-       BACKGROUND LAYERS REMOVED — clean editorial layout
-       ========================================================================== */
+    /* Custom Scholarly Cursor & Touch Interaction Effects */
+    .custom-cursor {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--accent-primary);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+      z-index: 9999;
+      opacity: 0.7;
+    }
+    .custom-cursor-dot {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 10000;
+    }
+    @media (pointer: coarse) {
+      .custom-cursor, .custom-cursor-dot { display: none; }
+    }
 
     a {
       color: var(--accent-primary);
@@ -945,43 +968,78 @@
       border-color: var(--accent-primary);
     }
 
-    /* Skills Grid Fixes */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1px;
-      background: var(--border-color);
+    /* Scholarly Matrix Table for Skills */
+    .skills-matrix {
       border: 1px solid var(--border-color);
-    }
-
-    .skill-item {
+      background: var(--border-color);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 24px;
-      background: var(--bg-primary);
-      border: none;
-      transition: background 0.22s ease;
+      gap: 1px;
     }
 
-    .skill-item:empty {
+    .skill-category-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
       background: var(--bg-primary);
+      transition: background 0.2s ease;
     }
 
-    .skill-item:hover {
+    .skill-category-row:hover {
       background: var(--bg-secondary);
-      border-color: transparent;
-      transform: none;
     }
 
-    .skill-name {
+    .skill-category-title {
+      padding: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-primary);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-pills-wrap {
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .skill-pill-tag {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.05rem;
-      font-weight: 400;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
       color: var(--text-primary);
-      line-height: 1.3;
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+
+    .skill-pill-tag:hover {
+      background: var(--accent-primary);
+      color: var(--bg-primary);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .skill-category-row {
+        grid-template-columns: 1fr;
+      }
+      .skill-category-title {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 16px 20px;
+      }
+      .skill-pills-wrap {
+        padding: 16px 20px;
+      }
     }
 
     .skill-cat-tag {
@@ -1642,36 +1700,56 @@
         <button class="filter-btn" onclick="filterSkills('dev', this)">Software &amp; Tools (2)</button>
       </div>
 
-      <div class="skills-grid" id="skillsGrid">
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Computer Vision</span><span class="skill-cat-tag">AI &amp; Vision</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Multilingual NLP</span><span class="skill-cat-tag">AI &amp; NLP</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Natural Language Processing (NLP)</span><span class="skill-cat-tag">AI &amp; NLP</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Artificial Intelligence (AI)</span><span class="skill-cat-tag">Core AI</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Research Skills</span><span class="skill-cat-tag">Research</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Vision Learning &amp; Embedding</span><span class="skill-cat-tag">Embeddings</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">PyTorch</span><span class="skill-cat-tag">Deep Learning</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Hugging Face Transformers</span><span class="skill-cat-tag">NLP</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">QLoRA / PEFT (Fine-Tuning)</span><span class="skill-cat-tag">LLM</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Machine Learning</span><span class="skill-cat-tag">Core AI</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Deep Learning</span><span class="skill-cat-tag">Core AI</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">Explainable AI (LIME / XAI)</span><span class="skill-cat-tag">Research</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">OpenCV</span><span class="skill-cat-tag">Vision</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">FAISS (Vector Search)</span><span class="skill-cat-tag">Embeddings</span></div>
-        <div class="skill-item" data-cat="ai"><span class="skill-name">LangChain</span><span class="skill-cat-tag">LLM</span></div>
+      <div class="skills-matrix" id="skillsGrid">
+        <div class="skill-category-row" data-cat="ai">
+          <div class="skill-category-title"><span style="width:8px;height:8px;background:var(--accent-primary);border-radius:50%;display:inline-block;"></span>AI, NLP &amp; Vision</div>
+          <div class="skill-pills-wrap">
+            <span class="skill-pill-tag">Computer Vision</span>
+            <span class="skill-pill-tag">Multilingual NLP</span>
+            <span class="skill-pill-tag">Natural Language Processing (NLP)</span>
+            <span class="skill-pill-tag">Artificial Intelligence (AI)</span>
+            <span class="skill-pill-tag">Research Skills</span>
+            <span class="skill-pill-tag">Vision Learning &amp; Embedding</span>
+            <span class="skill-pill-tag">PyTorch</span>
+            <span class="skill-pill-tag">Hugging Face Transformers</span>
+            <span class="skill-pill-tag">QLoRA / PEFT (Fine-Tuning)</span>
+            <span class="skill-pill-tag">Machine Learning</span>
+            <span class="skill-pill-tag">Deep Learning</span>
+            <span class="skill-pill-tag">Explainable AI (LIME / XAI)</span>
+            <span class="skill-pill-tag">OpenCV</span>
+            <span class="skill-pill-tag">FAISS (Vector Search)</span>
+            <span class="skill-pill-tag">LangChain</span>
+          </div>
+        </div>
 
-        <div class="skill-item" data-cat="prog"><span class="skill-name">Python (Programming Language)</span><span class="skill-cat-tag">Language</span></div>
-        <div class="skill-item" data-cat="prog"><span class="skill-name">C (Programming Language)</span><span class="skill-cat-tag">Language</span></div>
-        <div class="skill-item" data-cat="prog"><span class="skill-name">C++</span><span class="skill-cat-tag">Language</span></div>
-        <div class="skill-item" data-cat="prog"><span class="skill-name">Java</span><span class="skill-cat-tag">Language</span></div>
-        <div class="skill-item" data-cat="prog"><span class="skill-name">SQL</span><span class="skill-cat-tag">Database</span></div>
+        <div class="skill-category-row" data-cat="prog">
+          <div class="skill-category-title"><span style="width:8px;height:8px;background:#3572A5;border-radius:50%;display:inline-block;"></span>Programming &amp; SQL</div>
+          <div class="skill-pills-wrap">
+            <span class="skill-pill-tag">Python (Programming Language)</span>
+            <span class="skill-pill-tag">C (Programming Language)</span>
+            <span class="skill-pill-tag">C++</span>
+            <span class="skill-pill-tag">Java</span>
+            <span class="skill-pill-tag">SQL</span>
+          </div>
+        </div>
 
-        <div class="skill-item" data-cat="data"><span class="skill-name">Data Analysis</span><span class="skill-cat-tag">Analytics</span></div>
-        <div class="skill-item" data-cat="data"><span class="skill-name">Pandas (Software)</span><span class="skill-cat-tag">Data Science</span></div>
-        <div class="skill-item" data-cat="data"><span class="skill-name">Matplotlib</span><span class="skill-cat-tag">Visualization</span></div>
-        <div class="skill-item" data-cat="data"><span class="skill-name">scikit-learn</span><span class="skill-cat-tag">Machine Learning</span></div>
+        <div class="skill-category-row" data-cat="data">
+          <div class="skill-category-title"><span style="width:8px;height:8px;background:#10B981;border-radius:50%;display:inline-block;"></span>Data Analysis</div>
+          <div class="skill-pills-wrap">
+            <span class="skill-pill-tag">Data Analysis</span>
+            <span class="skill-pill-tag">Pandas (Software)</span>
+            <span class="skill-pill-tag">Matplotlib</span>
+            <span class="skill-pill-tag">scikit-learn</span>
+          </div>
+        </div>
 
-        <div class="skill-item" data-cat="dev"><span class="skill-name">PyCharm</span><span class="skill-cat-tag">IDE</span></div>
-        <div class="skill-item" data-cat="dev"><span class="skill-name">Software Development &amp; Web Design</span><span class="skill-cat-tag">Engineering</span></div>
+        <div class="skill-category-row" data-cat="dev">
+          <div class="skill-category-title"><span style="width:8px;height:8px;background:#F34B7D;border-radius:50%;display:inline-block;"></span>Software &amp; Tools</div>
+          <div class="skill-pills-wrap">
+            <span class="skill-pill-tag">PyCharm</span>
+            <span class="skill-pill-tag">Software Development &amp; Web Design</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1892,14 +1970,82 @@
     function filterSkills(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('#skillsGrid .skill-item').forEach(item => {
-        if (category === 'all' || item.getAttribute('data-cat') === category) {
-          item.style.display = 'flex';
+      document.querySelectorAll('#skillsGrid .skill-category-row').forEach(row => {
+        if (category === 'all' || row.getAttribute('data-cat') === category) {
+          row.style.display = '';
         } else {
-          item.style.display = 'none';
+          row.style.display = 'none';
         }
       });
     }
+  </script>
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+
+  <script>
+    // Custom Cursor & Touch Ripple
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursorDot');
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+    });
+
+    function renderCursor() {
+      cursorX += (mouseX - cursorX) * 0.2;
+      cursorY += (mouseY - cursorY) * 0.2;
+      cursor.style.left = `${cursorX}px`;
+      cursor.style.top = `${cursorY}px`;
+      requestAnimationFrame(renderCursor);
+    }
+    requestAnimationFrame(renderCursor);
+
+    // Expand cursor on interactive elements
+    document.querySelectorAll('a, button, input, .repo-card, .research-card, .skill-pill-tag').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '42px';
+        cursor.style.height = '42px';
+        cursor.style.borderColor = 'var(--text-primary)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '24px';
+        cursor.style.height = '24px';
+        cursor.style.borderColor = 'var(--accent-primary)';
+      });
+    });
+
+    // Touch ripple effect for mobile/touch
+    window.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      const ripple = document.createElement('div');
+      ripple.style.position = 'fixed';
+      ripple.style.left = `${touch.clientX}px`;
+      ripple.style.top = `${touch.clientY}px`;
+      ripple.style.width = '10px';
+      ripple.style.height = '10px';
+      ripple.style.border = '1px solid var(--accent-primary)';
+      ripple.style.borderRadius = '50%';
+      ripple.style.transform = 'translate(-50%, -50%)';
+      ripple.style.pointerEvents = 'none';
+      ripple.style.transition = 'all 0.5s ease-out';
+      ripple.style.zIndex = '9999';
+      document.body.appendChild(ripple);
+
+      setTimeout(() => {
+        ripple.style.width = '60px';
+        ripple.style.height = '60px';
+        ripple.style.opacity = '0';
+      }, 10);
+
+      setTimeout(() => {
+        ripple.remove();
+      }, 500);
+    }, { passive: true });
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
