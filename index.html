@@ -723,30 +723,177 @@
       line-height: 1.5;
     }
 
-    /* Pipeline Step Enhancements */
+    /* Pipeline Step Enhancements & Interactive Visualization */
     .pipeline-card {
       padding: 40px;
       background: var(--bg-primary);
       border: 1px solid var(--border-color);
       margin-top: 40px;
+      position: relative;
+      overflow: hidden;
     }
 
     .pipeline-title {
-      margin-bottom: 32px;
+      margin-bottom: 48px;
       padding-bottom: 24px;
       border-bottom: 1px solid var(--border-color);
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
+    }
+
+    .pipeline-flow {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    /* SVG Path Animation */
+    .pipeline-connector {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--border-color);
+      z-index: 0;
+      transform: translateY(-50%);
+    }
+
+    .pipeline-connector-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0;
+      background: var(--accent-primary);
+      transition: width 1s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .pipeline-step {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      flex: 1;
+      min-width: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .pipeline-step:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px -10px rgba(0,0,0,0.1);
+      background: var(--bg-secondary);
+    }
+
+    .pipeline-step.active {
+      border-color: var(--accent-primary);
+      background: var(--bg-secondary);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent-primary);
+      margin-bottom: 12px;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
     }
 
     .step-name {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 0.95rem;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .step-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 992px) {
+      .pipeline-flow {
+        flex-direction: column;
+        gap: 32px;
+        padding-left: 30px;
+      }
+      .pipeline-connector {
+        top: 0;
+        left: 15px;
+        width: 1px;
+        height: 100%;
+        transform: none;
+      }
+      .pipeline-connector-progress {
+        width: 100%;
+        height: 0;
+        transition: height 1s ease;
+      }
+    }
+
+    /* Skills Matrix Dynamic Grid */
+    .skills-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border-color);
+      border: 1px solid var(--border-color);
+      transition: all 0.5s ease;
+    }
+
+    .skill-category-row {
+      background: var(--bg-primary);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .skill-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 6px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+
+    .skill-pill-tag:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-primary);
+      transform: scale(1.05);
+      color: var(--accent-primary);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ==========================================================================
@@ -938,120 +1085,180 @@
     }
 
     /* ==========================================================================
-       SKILLS MATRIX
+       SKILLS MATRIX & LEDGER
        ========================================================================== */
-    .skill-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-primary);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      border-radius: 4px;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--accent-primary);
-      color: var(--bg-primary);
-      border-color: var(--accent-primary);
-    }
-
-    /* Scholarly Matrix Table for Skills */
-    .skills-matrix {
-      border: 1px solid var(--border-color);
-      background: var(--border-color);
+    .skills-container {
       display: flex;
       flex-direction: column;
       gap: 1px;
+      background: var(--border-color);
+      border: 1px solid var(--border-color);
+      margin-top: 32px;
     }
 
     .skill-category-row {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 280px 1fr;
       background: var(--bg-primary);
-      transition: background 0.2s ease;
+      min-height: 200px;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .skill-category-row:hover {
-      background: var(--bg-secondary);
+    .skill-category-info {
+      padding: 40px;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-subtle);
     }
 
     .skill-category-title {
-      padding: 24px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent-primary);
-      border-right: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .skill-pills-wrap {
-      padding: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .skill-pill-tag {
       font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
       font-style: italic;
-      font-size: 0.95rem;
-      padding: 6px 14px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
       color: var(--text-primary);
-      transition: all 0.2s ease;
-      cursor: default;
     }
 
-    .skill-pill-tag:hover {
+    .skill-category-count {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-primary);
+      margin-top: 8px;
+    }
+
+    .skill-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border-color);
+    }
+
+    .skill-item {
+      background: var(--bg-primary);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .skill-item:hover {
+      background: var(--bg-secondary);
+    }
+
+    .skill-item::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
       background: var(--accent-primary);
-      color: var(--bg-primary);
-      border-color: var(--accent-primary);
-      transform: translateY(-2px);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (max-width: 768px) {
+    .skill-item:hover::after {
+      transform: scaleX(1);
+    }
+
+    .skill-item-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .skill-item-meta {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .skill-item-level-text {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .skill-item-bar-mini {
+      width: 40px;
+      height: 1px;
+      background: var(--border-color);
+      position: relative;
+    }
+
+    .skill-item-bar-mini-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: var(--accent-primary);
+      width: 0;
+      transition: width 1s ease-out;
+    }
+
+    @media (max-width: 992px) {
       .skill-category-row {
         grid-template-columns: 1fr;
       }
-      .skill-category-title {
+      .skill-category-info {
         border-right: none;
         border-bottom: 1px solid var(--border-color);
-        padding: 16px 20px;
-      }
-      .skill-pills-wrap {
-        padding: 16px 20px;
+        padding: 30px;
+        min-height: auto;
       }
     }
 
-    .skill-cat-tag {
+    @media (max-width: 480px) {
+      .skill-items-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      background: var(--border-color);
+      border: 1px solid var(--border-color);
+      margin-top: 16px;
+    }
+
+    .filter-btn {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 700;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+      border: none;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+
+    .filter-btn:hover {
       color: var(--accent-primary);
-      padding: 2px 0;
-      border-top: 1px solid var(--border-color);
-      width: fit-content;
+      background: var(--bg-secondary);
+    }
+
+    .filter-btn.active {
+      color: var(--bg-primary);
+      background: var(--accent-primary);
+    }
+
+    .filter-btn:focus-visible {
+      outline: 1px solid var(--accent-primary);
+      outline-offset: 2px;
     }
 
     /* ==========================================================================
@@ -1059,7 +1266,7 @@
        ========================================================================== */
     .repo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 1px;
       background: var(--border-color);
       border: 1px solid var(--border-color);
@@ -1068,39 +1275,100 @@
 
     .repo-card {
       background: var(--bg-primary);
-      border: 1px solid var(--border-color);
-      border-radius: 0;
-      padding: 32px;
+      padding: 40px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
-      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+      gap: 32px;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       text-decoration: none;
       color: inherit;
+      position: relative;
+      overflow: hidden;
     }
 
     .repo-card:hover {
-      border-color: var(--accent-primary);
       background: var(--bg-secondary);
-      transform: translateY(-4px);
+      z-index: 2;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .repo-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: var(--accent-primary);
+      transition: height 0.4s ease;
+    }
+
+    .repo-card:hover::before {
+      height: 100%;
     }
 
     .repo-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .repo-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-primary);
+      opacity: 0.5;
     }
 
     .repo-name {
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--text-primary);
+      font-size: 1.4rem;
       font-family: var(--font-serif);
-      font-weight: 500;
-      line-height: 1.3;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .repo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .repo-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 2px 8px;
+    }
+
+    .repo-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .repo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .repo-arrow {
+      color: var(--accent-primary);
+      transition: transform 0.3s ease;
+    }
+
+    .repo-card:hover .repo-arrow {
+      transform: translate(4px, -4px);
     }
 
     .repo-desc {
@@ -1473,43 +1741,44 @@
       </div>
 
       <!-- Visual Research Architecture Diagram -->
-      <div class="glass-card pipeline-card">
+      <div class="glass-card pipeline-card reveal">
         <div class="pipeline-title">
           <span>Research Framework Architecture · CrossCoT-QLoRA-Qwen3 + LIME</span>
           <span style="color:var(--accent-cyan);">Multilingual Syllogistic Reasoning</span>
         </div>
         <div class="pipeline-flow">
-          <div class="pipeline-step">
+          <div class="pipeline-connector"><div class="pipeline-connector-progress" id="pipelineProgress"></div></div>
+          <div class="pipeline-step" onmouseenter="updatePipeline(1)">
             <div class="step-num">STAGE 01</div>
             <div class="step-name">Multilingual Input</div>
             <div class="step-sub">Syllogistic premises with plausible vs. implausible content</div>
           </div>
-          <div class="pipeline-step">
+          <div class="pipeline-step" onmouseenter="updatePipeline(2)">
             <div class="step-num">STAGE 02</div>
             <div class="step-name">CrossCoT Reasoning</div>
             <div class="step-sub">Cross-lingual Chain-of-Thought structural decomposition</div>
           </div>
-          <div class="pipeline-step">
+          <div class="pipeline-step" onmouseenter="updatePipeline(3)">
             <div class="step-num">STAGE 03</div>
             <div class="step-name">QLoRA + Qwen3</div>
             <div class="step-sub">4-bit quantized parameter-efficient layer optimization</div>
           </div>
-          <div class="pipeline-step">
+          <div class="pipeline-step" onmouseenter="updatePipeline(4)">
             <div class="step-num">STAGE 04</div>
             <div class="step-name">Content vs. Validity</div>
             <div class="step-sub">Disentangling belief bias from formal deductive logic</div>
           </div>
-          <div class="pipeline-step">
+          <div class="pipeline-step" onmouseenter="updatePipeline(5)">
             <div class="step-num">STAGE 05</div>
             <div class="step-name">LIME Explainability</div>
-            <div class="step-sub">Token-level attribution &amp; reasoning faithfulness audit</div>
+            <div class="step-sub">Token-level attribution & reasoning faithfulness audit</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Research Focus & Interests -->
-    <section id="research">
+    <section id="research" class="reveal">
       <div class="section-header">
         <div>
           <div class="section-eyebrow">Research Direction</div>
@@ -1545,7 +1814,7 @@
     </section>
 
     <!-- Education & 10-Semester Academic Progression -->
-    <section id="education">
+    <section id="education" class="reveal">
       <div class="section-header">
         <div>
           <div class="section-eyebrow">Education</div>
@@ -1684,77 +1953,268 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills">
+    <section id="skills" class="reveal">
       <div class="section-header">
         <div>
           <div class="section-eyebrow">Competencies</div>
           <h2 class="section-title">Technical &amp; Research Skills</h2>
         </div>
+        <div class="skill-filters" role="tablist" aria-label="Skill category filter">
+          <button class="filter-btn active" onclick="filterSkills('all', this)">All Categories</button>
+          <button class="filter-btn" onclick="filterSkills('ai', this)">Research &amp; AI</button>
+          <button class="filter-btn" onclick="filterSkills('prog', this)">Development</button>
+          <button class="filter-btn" onclick="filterSkills('data', this)">Analysis</button>
+          <button class="filter-btn" onclick="filterSkills('dev', this)">Tools</button>
+        </div>
       </div>
 
-      <div class="skill-filters" role="tablist" aria-label="Skill category filter">
-        <button class="filter-btn active" onclick="filterSkills('all', this)">All Skills (26)</button>
-        <button class="filter-btn" onclick="filterSkills('ai', this)">AI, NLP &amp; Vision (15)</button>
-        <button class="filter-btn" onclick="filterSkills('prog', this)">Programming &amp; SQL (5)</button>
-        <button class="filter-btn" onclick="filterSkills('data', this)">Data Analysis (4)</button>
-        <button class="filter-btn" onclick="filterSkills('dev', this)">Software &amp; Tools (2)</button>
-      </div>
-
-      <div class="skills-matrix" id="skillsGrid">
+      <div class="skills-container" id="skillsContainer">
+        <!-- Category 1: Research & AI -->
         <div class="skill-category-row" data-cat="ai">
-          <div class="skill-category-title"><span style="width:8px;height:8px;background:var(--accent-primary);border-radius:50%;display:inline-block;"></span>AI, NLP &amp; Vision</div>
-          <div class="skill-pills-wrap">
-            <span class="skill-pill-tag">Computer Vision</span>
-            <span class="skill-pill-tag">Multilingual NLP</span>
-            <span class="skill-pill-tag">Natural Language Processing (NLP)</span>
-            <span class="skill-pill-tag">Artificial Intelligence (AI)</span>
-            <span class="skill-pill-tag">Research Skills</span>
-            <span class="skill-pill-tag">Vision Learning &amp; Embedding</span>
-            <span class="skill-pill-tag">PyTorch</span>
-            <span class="skill-pill-tag">Hugging Face Transformers</span>
-            <span class="skill-pill-tag">QLoRA / PEFT (Fine-Tuning)</span>
-            <span class="skill-pill-tag">Machine Learning</span>
-            <span class="skill-pill-tag">Deep Learning</span>
-            <span class="skill-pill-tag">Explainable AI (LIME / XAI)</span>
-            <span class="skill-pill-tag">OpenCV</span>
-            <span class="skill-pill-tag">FAISS (Vector Search)</span>
-            <span class="skill-pill-tag">LangChain</span>
+          <div class="skill-category-info">
+            <div>
+              <span class="skill-category-count">15 Core Competencies</span>
+              <h3 class="skill-category-title">Research &amp; Artificial Intelligence</h3>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">
+              Specialization: Deep Learning &amp; Vision
+            </div>
+          </div>
+          <div class="skill-items-grid">
+            <div class="skill-item">
+              <div class="skill-item-name">Multilingual NLP</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">92%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="92%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Computer Vision</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">88%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="88%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Transformers &amp; LLMs</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">85%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="85%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Explainable AI (LIME)</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">82%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="82%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">PyTorch &amp; Deep Learning</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">90%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="90%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Natural Language Processing</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">91%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="91%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Machine Learning</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">89%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="89%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Vision Learning &amp; Embedding</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">84%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="84%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Hugging Face Ecosystem</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">87%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="87%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">QLoRA / PEFT Tuning</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">83%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="83%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">OpenCV</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">80%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="80%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">FAISS (Vector Search)</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">78%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="78%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">LangChain</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">75%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="75%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Research Methodology</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">94%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="94%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">General AI Systems</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">90%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="90%"></div></div>
+              </div>
+            </div>
           </div>
         </div>
 
+        <!-- Category 2: Software Development -->
         <div class="skill-category-row" data-cat="prog">
-          <div class="skill-category-title"><span style="width:8px;height:8px;background:#3572A5;border-radius:50%;display:inline-block;"></span>Programming &amp; SQL</div>
-          <div class="skill-pills-wrap">
-            <span class="skill-pill-tag">Python (Programming Language)</span>
-            <span class="skill-pill-tag">C (Programming Language)</span>
-            <span class="skill-pill-tag">C++</span>
-            <span class="skill-pill-tag">Java</span>
-            <span class="skill-pill-tag">SQL</span>
+          <div class="skill-category-info">
+            <div>
+              <span class="skill-category-count">05 Languages</span>
+              <h3 class="skill-category-title">Software Development</h3>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">
+              Focus: High-Performance &amp; Systems
+            </div>
+          </div>
+          <div class="skill-items-grid">
+            <div class="skill-item">
+              <div class="skill-item-name">Python</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">95%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="95%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">C++</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">82%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="82%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">C Programming</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">78%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="78%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Java</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">75%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="75%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">SQL (PostgreSQL)</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">85%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="85%"></div></div>
+              </div>
+            </div>
           </div>
         </div>
 
+        <!-- Category 3: Analysis -->
         <div class="skill-category-row" data-cat="data">
-          <div class="skill-category-title"><span style="width:8px;height:8px;background:#10B981;border-radius:50%;display:inline-block;"></span>Data Analysis</div>
-          <div class="skill-pills-wrap">
-            <span class="skill-pill-tag">Data Analysis</span>
-            <span class="skill-pill-tag">Pandas (Software)</span>
-            <span class="skill-pill-tag">Matplotlib</span>
-            <span class="skill-pill-tag">scikit-learn</span>
+          <div class="skill-category-info">
+            <div>
+              <span class="skill-category-count">04 Frameworks</span>
+              <h3 class="skill-category-title">Data Analysis &amp; Science</h3>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">
+              Focus: Quantitative Insights
+            </div>
+          </div>
+          <div class="skill-items-grid">
+            <div class="skill-item">
+              <div class="skill-item-name">Exploratory Data Analysis</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">92%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="92%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Pandas &amp; NumPy</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">90%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="90%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Matplotlib &amp; Seaborn</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">88%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="88%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">scikit-learn</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">85%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="85%"></div></div>
+              </div>
+            </div>
           </div>
         </div>
 
+        <!-- Category 4: Tools -->
         <div class="skill-category-row" data-cat="dev">
-          <div class="skill-category-title"><span style="width:8px;height:8px;background:#F34B7D;border-radius:50%;display:inline-block;"></span>Software &amp; Tools</div>
-          <div class="skill-pills-wrap">
-            <span class="skill-pill-tag">PyCharm</span>
-            <span class="skill-pill-tag">Software Development &amp; Web Design</span>
+          <div class="skill-category-info">
+            <div>
+              <span class="skill-category-count">02 Environments</span>
+              <h3 class="skill-category-title">Development Tools</h3>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">
+              Focus: Workflow Efficiency
+            </div>
+          </div>
+          <div class="skill-items-grid">
+            <div class="skill-item">
+              <div class="skill-item-name">PyCharm / VS Code</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">88%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="88%"></div></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-name">Git &amp; Web Design</div>
+              <div class="skill-item-meta">
+                <span class="skill-item-level-text">82%</span>
+                <div class="skill-item-bar-mini"><div class="skill-item-bar-mini-fill" data-level="82%"></div></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- GitHub Repositories -->
-    <section id="repositories">
+    <section id="repositories" class="reveal">
       <div class="section-header">
         <div>
           <div class="section-eyebrow">Open-Source Code</div>
@@ -1767,86 +2227,98 @@
 
       <div class="repo-grid">
         <a href="https://github.com/Abdullah-Al-Fahad09/Human_Detection" target="_blank" rel="noopener" class="repo-card">
-          <div>
-            <div class="repo-top">
-              <span class="repo-name">Human_Detection</span>
-              <span class="tag">Computer Vision</span>
+          <div class="repo-top">
+            <span class="repo-num">01</span>
+            <h3 class="repo-name">Human_Detection</h3>
+            <div class="repo-tags">
+              <span class="repo-tag">Computer Vision</span>
+              <span class="repo-tag">Python</span>
             </div>
-            <p class="repo-desc">Computer vision implementation for human detection and visual analysis workflows in Python.</p>
+            <p class="repo-desc">Advanced computer vision implementation for human detection and visual analysis workflows using deep learning.</p>
           </div>
           <div class="repo-footer">
-            <span><span class="lang-dot" style="background:#DA5B0B;"></span>Jupyter Notebook / Python</span>
-            <span>github.com/Abdullah-Al-Fahad09 &nearr;</span>
+            <span>Jupyter Notebook</span>
+            <span class="repo-arrow">&nearr;</span>
           </div>
         </a>
 
         <a href="https://github.com/Abdullah-Al-Fahad09/Ai" target="_blank" rel="noopener" class="repo-card">
-          <div>
-            <div class="repo-top">
-              <span class="repo-name">Ai</span>
-              <span class="tag">Artificial Intelligence</span>
+          <div class="repo-top">
+            <span class="repo-num">02</span>
+            <h3 class="repo-name">Artificial Intelligence</h3>
+            <div class="repo-tags">
+              <span class="repo-tag">ML/DL</span>
+              <span class="repo-tag">Research</span>
             </div>
-            <p class="repo-desc">Artificial intelligence and machine learning scripts and experimental implementations in Python.</p>
+            <p class="repo-desc">A comprehensive collection of AI and machine learning experiments, scripts, and model implementations.</p>
           </div>
           <div class="repo-footer">
-            <span><span class="lang-dot" style="background:#3572A5;"></span>Python</span>
-            <span>github.com/Abdullah-Al-Fahad09 &nearr;</span>
+            <span>Python</span>
+            <span class="repo-arrow">&nearr;</span>
           </div>
         </a>
 
         <a href="https://github.com/Abdullah-Al-Fahad09/Studymateai" target="_blank" rel="noopener" class="repo-card">
-          <div>
-            <div class="repo-top">
-              <span class="repo-name">Studymateai</span>
-              <span class="tag">Software &amp; AI</span>
+          <div class="repo-top">
+            <span class="repo-num">03</span>
+            <h3 class="repo-name">Studymate AI</h3>
+            <div class="repo-tags">
+              <span class="repo-tag">Full-Stack</span>
+              <span class="repo-tag">LLM</span>
             </div>
-            <p class="repo-desc">AI-powered study companion application built with modern web design and TypeScript.</p>
+            <p class="repo-desc">Intelligent study companion leveraging modern web architecture and TypeScript for academic productivity.</p>
           </div>
           <div class="repo-footer">
-            <span><span class="lang-dot" style="background:#3178C6;"></span>TypeScript</span>
-            <span>github.com/Abdullah-Al-Fahad09 &nearr;</span>
+            <span>TypeScript</span>
+            <span class="repo-arrow">&nearr;</span>
           </div>
         </a>
 
         <a href="https://github.com/Abdullah-Al-Fahad09/Rc-car-using-wifi-signal" target="_blank" rel="noopener" class="repo-card">
-          <div>
-            <div class="repo-top">
-              <span class="repo-name">Rc-car-using-wifi-signal</span>
-              <span class="tag">C++ / Systems</span>
+          <div class="repo-top">
+            <span class="repo-num">04</span>
+            <h3 class="repo-name">RC WiFi Control</h3>
+            <div class="repo-tags">
+              <span class="repo-tag">Embedded</span>
+              <span class="repo-tag">C++</span>
             </div>
-            <p class="repo-desc">Wireless control firmware and embedded system implementation for an RC car over Wi-Fi signals.</p>
+            <p class="repo-desc">Wireless control firmware and embedded system implementation for real-time RC car navigation over WiFi.</p>
           </div>
           <div class="repo-footer">
-            <span><span class="lang-dot" style="background:#F34B7D;"></span>C++</span>
-            <span>github.com/Abdullah-Al-Fahad09 &nearr;</span>
+            <span>C++ / Systems</span>
+            <span class="repo-arrow">&nearr;</span>
           </div>
         </a>
 
         <a href="https://github.com/Abdullah-Al-Fahad09/Hospital-Management-System" target="_blank" rel="noopener" class="repo-card">
-          <div>
-            <div class="repo-top">
-              <span class="repo-name">Hospital-Management-System</span>
-              <span class="tag">Network &amp; Systems</span>
+          <div class="repo-top">
+            <span class="repo-num">05</span>
+            <h3 class="repo-name">Hospital Network Core</h3>
+            <div class="repo-tags">
+              <span class="repo-tag">Networks</span>
+              <span class="repo-tag">Architecture</span>
             </div>
-            <p class="repo-desc">Hospital &amp; healthcare network simulation: OSPF backbone, 7 VLANs with router-on-a-stick, VLSM addressing, distributed DHCP, DNS/HTTP/FTP/email servers, and NAT/PAT.</p>
+            <p class="repo-desc">Complex healthcare network simulation featuring OSPF, VLANs, and distributed server architecture with NAT/PAT.</p>
           </div>
           <div class="repo-footer">
-            <span><span class="lang-dot" style="background:#10B981;"></span>Cisco Packet Tracer</span>
-            <span>github.com/Abdullah-Al-Fahad09 &nearr;</span>
+            <span>Packet Tracer</span>
+            <span class="repo-arrow">&nearr;</span>
           </div>
         </a>
 
         <a href="https://github.com/Abdullah-Al-Fahad09/Youtube_Video_Downloder" target="_blank" rel="noopener" class="repo-card">
-          <div>
-            <div class="repo-top">
-              <span class="repo-name">Youtube_Video_Downloder</span>
-              <span class="tag">Python Utility</span>
+          <div class="repo-top">
+            <span class="repo-num">06</span>
+            <h3 class="repo-name">Media Automation</h3>
+            <div class="repo-tags">
+              <span class="repo-tag">Utility</span>
+              <span class="repo-tag">Automation</span>
             </div>
-            <p class="repo-desc">Python automation utility to download video and audio streams cleanly.</p>
+            <p class="repo-desc">Clean Python utility for automated media stream extraction and high-performance file handling.</p>
           </div>
           <div class="repo-footer">
-            <span><span class="lang-dot" style="background:#3572A5;"></span>Python</span>
-            <span>github.com/Abdullah-Al-Fahad09 &nearr;</span>
+            <span>Python</span>
+            <span class="repo-arrow">&nearr;</span>
           </div>
         </a>
       </div>
@@ -1970,14 +2442,54 @@
     function filterSkills(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('#skillsGrid .skill-category-row').forEach(row => {
+
+      const rows = document.querySelectorAll('.skill-category-row');
+      rows.forEach(row => {
         if (category === 'all' || row.getAttribute('data-cat') === category) {
-          row.style.display = '';
+          row.style.display = 'grid';
+          setTimeout(() => { row.style.opacity = '1'; }, 10);
         } else {
-          row.style.display = 'none';
+          row.style.opacity = '0';
+          setTimeout(() => { row.style.display = 'none'; }, 300);
         }
       });
     }
+
+    // Skill Bar Animation Observer
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fill = entry.target;
+          fill.style.width = fill.getAttribute('data-level');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.skill-item-bar-mini-fill').forEach(fill => skillObserver.observe(fill));
+
+    // Research Pipeline Interaction
+    function updatePipeline(step) {
+      const progress = document.getElementById('pipelineProgress');
+      const steps = document.querySelectorAll('.pipeline-step');
+      const percent = ((step - 1) / (steps.length - 1)) * 100;
+
+      progress.style.width = `${percent}%`;
+      steps.forEach((s, i) => {
+        if (i < step) s.classList.add('active');
+        else s.classList.remove('active');
+      });
+    }
+
+    // Scroll Reveal Intersection Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   </script>
   <div class="custom-cursor" id="cursor"></div>
   <div class="custom-cursor-dot" id="cursorDot"></div>
